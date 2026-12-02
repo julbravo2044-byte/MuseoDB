@@ -39,3 +39,14 @@ Crear organización GitHub, invitar al profesor y compañeros, crear repositorio
 
 ## Estado actualizado
 Implementación candidata generada; prevalece sobre el estado de entrega 1 anterior. No se ha ejecutado PostgreSQL ni Docker en este entorno.
+
+## Integrantes del equipo
+
+- Santiago Limón - 2224774
+- Julián Isaí Rosas Meléndez - 222954
+
+## Información académica
+
+- Institución: ITAM
+- Materia: Bases de Datos Relacionales
+- Profesor: Marco Augusto Vásquez Beltrán
