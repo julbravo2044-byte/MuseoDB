@@ -1,0 +1,8 @@
+erDiagram
+ DEPARTMENT ||--o{ ARTWORK : contiene
+ CULTURE o|--o{ ARTWORK : contextualiza
+ CLASSIFICATION o|--o{ ARTWORK : clasifica
+ ARTWORK ||--o{ ARTWORK_ARTIST : atribucion
+ ARTIST_PROFILE ||--o{ ARTWORK_ARTIST : participa
+ ARTWORK ||--o{ ARTWORK_TAG : tema
+ TAG ||--o{ ARTWORK_TAG : describe

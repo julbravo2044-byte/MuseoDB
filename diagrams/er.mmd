@@ -1,0 +1,12 @@
+erDiagram
+  DEPARTMENT o|--o{ ARTWORK : categoriza
+  CLASSIFICATION o|--o{ ARTWORK : categoriza
+  CULTURE o|--o{ ARTWORK : categoriza
+  REPOSITORY o|--o{ ARTWORK : categoriza
+  OBJECT_NAME o|--o{ ARTWORK : categoriza
+  ARTWORK ||--o{ ARTWORK_ARTIST_CREDIT : contiene
+  ARTIST_CREDIT ||--o{ ARTWORK_ARTIST_CREDIT : referencia
+  ARTWORK ||--o{ ARTWORK_GEOGRAPHY : contiene
+  GEOGRAPHY ||--o{ ARTWORK_GEOGRAPHY : referencia
+  ARTWORK ||--o{ ARTWORK_TAG : contiene
+  TAG ||--o{ ARTWORK_TAG : referencia

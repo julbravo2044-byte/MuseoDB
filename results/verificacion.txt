@@ -1,0 +1,8 @@
+Registros: 503480
+Columnas: 54
+Filas mal formadas: 0
+Object ID duplicados: 0
+Obras con múltiples nombres y etiquetas: 26323
+Departamentos: 19
+Método: lectura CSV, no ejecución PostgreSQL.
+SHA256: e1983a5e63065f0fbb247798132a0be7ec9bc304f62f84af6ddb3bd66e10962f

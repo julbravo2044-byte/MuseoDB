@@ -1,0 +1,10 @@
+-- Q1: participación y acceso abierto por departamento
+SELECT d.name,count(*) AS obras,count(*) FILTER(WHERE lower(a.is_public_domain)='true') AS dominio_publico,round(100.0*count(*) FILTER(WHERE lower(a.is_public_domain)='true')/count(*),2) AS porcentaje,round(100.0*count(*)/sum(count(*)) OVER(),2) AS participacion FROM museum.artwork a JOIN museum.department d ON d.id=a.department_id GROUP BY d.name ORDER BY obras DESC;
+-- Q2: ranking cultural por departamento, sin imputar nulos
+WITH c AS (SELECT d.name departamento,k.name cultura,count(*) n FROM museum.artwork a JOIN museum.department d ON d.id=a.department_id JOIN museum.culture k ON k.id=a.culture_id GROUP BY 1,2), r AS (SELECT *,dense_rank() OVER(PARTITION BY departamento ORDER BY n DESC) ranking FROM c) SELECT * FROM r WHERE ranking<=3 ORDER BY departamento,ranking,cultura;
+-- Q3: adquisiciones por década y crecimiento
+WITH y AS (SELECT CASE WHEN accession_year ~ '^[0-9]{4}$' THEN accession_year::int END AS year FROM museum.artwork), d AS (SELECT year/10*10 decada,count(*) n FROM y WHERE year BETWEEN 1800 AND 2026 GROUP BY 1) SELECT *,sum(n) OVER(ORDER BY decada) acumulado,n-lag(n) OVER(ORDER BY decada) cambio FROM d ORDER BY decada;
+-- Q4: temas por departamento sin multiplicar por créditos
+SELECT d.name,t.tags,count(DISTINCT a.object_id) obras FROM museum.artwork a JOIN museum.department d ON d.id=a.department_id JOIN museum.artwork_tag j USING(object_id) JOIN museum.tag t ON t.id=j.value_id WHERE t.tags IS NOT NULL GROUP BY 1,2 ORDER BY obras DESC LIMIT 30;
+-- Q5: diversidad de créditos y etiquetas por obra
+WITH c AS (SELECT object_id,count(*) n FROM museum.artwork_artist_credit GROUP BY 1), t AS (SELECT object_id,count(*) n FROM museum.artwork_tag GROUP BY 1) SELECT d.name,count(*) obras,avg(coalesce(c.n,0)) promedio_creditos,avg(coalesce(t.n,0)) promedio_etiquetas FROM museum.artwork a JOIN museum.department d ON d.id=a.department_id LEFT JOIN c USING(object_id) LEFT JOIN t USING(object_id) GROUP BY 1 ORDER BY obras DESC;
